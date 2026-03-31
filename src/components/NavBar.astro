@@ -1,0 +1,56 @@
+---
+import { siteConfig } from "../data/site";
+
+const { pathname } = Astro.props as { pathname: string };
+
+const isActive = (href: string) => {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+---
+
+<nav class="site-nav">
+  <div class="shell nav-shell">
+    <a href="/" class="brand-mark">
+      <span class="brand-kicker">Portfolio</span>
+      <span class="brand-name">{siteConfig.title}</span>
+    </a>
+
+    <div class="desktop-nav">
+      {
+        siteConfig.nav.map((item) => (
+          <a href={item.href} class:list={["nav-link", { active: isActive(item.href) }]}>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" data-mobile-nav>
+    {
+      siteConfig.nav.map((item) => (
+        <a href={item.href} class:list={["mobile-link", { active: isActive(item.href) }]}>
+          {item.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  const navButton = document.querySelector("[data-nav-toggle]");
+  const mobileNav = document.querySelector("[data-mobile-nav]");
+
+  if (navButton instanceof HTMLButtonElement && mobileNav instanceof HTMLElement) {
+    navButton.addEventListener("click", () => {
+      navButton.classList.toggle("open");
+      mobileNav.classList.toggle("open");
+    });
+  }
+</script>

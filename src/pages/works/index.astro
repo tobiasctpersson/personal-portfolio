@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { siteConfig } from "../../data/site";
+
+const works = (await getCollection("works")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const disciplines = [...new Set(works.map((work) => work.data.discipline))];
+---
+
+<BaseLayout title={`Original Works | ${siteConfig.title}`} description="Academic original works by Tobias Bergdahl Persson">
+  <section class="shell page-intro">
+    <span class="eyebrow">Original Works</span>
+    <h1>Academic work presented with enough structure to be read, understood, and revisited.</h1>
+    <p class="lede">
+      This archive starts with the MSc thesis and supporting academic projects. The system is already
+      built to expand as new work is added.
+    </p>
+  </section>
+
+  <section class="shell filters-section">
+    <div class="filter-bar">
+      <div class="pill-group" data-filter-bar>
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        {disciplines.map((discipline) => <button type="button" class="filter-pill" data-filter={discipline}>{discipline}</button>)}
+      </div>
+
+      <label class="sort-wrap">
+        <span>Sort</span>
+        <select class="sort-select" data-sort>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="shell">
+    <div class="works-list reveal-stagger" data-works-list>
+      {works.map((work) => <WorkCard work={work} />)}
+    </div>
+  </section>
+
+  <script>
+    import "../../scripts/works-index";
+  </script>
+</BaseLayout>

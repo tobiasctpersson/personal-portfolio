@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile, resumeSections, siteConfig } from "../data/site";
+---
+
+<BaseLayout title={`Resume | ${siteConfig.title}`} description="Narrative resume for Tobias Bergdahl Persson">
+  <section class="shell page-intro narrow">
+    <span class="eyebrow">Resume</span>
+    <h1>A readable timeline of experience, education, and research direction.</h1>
+    <p class="lede">
+      This page is designed to work as both a narrative overview and a launch point for the downloadable
+      CV.
+    </p>
+    <a href="/resume.pdf" class="button-primary" download>Download CV PDF</a>
+  </section>
+
+  <section class="shell resume-summary reveal">
+    <div class="summary-card">
+      <span class="eyebrow">Profile</span>
+      <h2>{profile.headline}</h2>
+      <p>{profile.intro}</p>
+    </div>
+  </section>
+
+  <section class="shell resume-sections">
+    {
+      resumeSections.map((section, index) => (
+        <div class:list={["resume-section", "reveal", { "reveal-delay-1": index % 2 === 1 }]}>
+          <div class="resume-section-head">
+            <span class="eyebrow">{section.section}</span>
+          </div>
+          <div class="resume-entry-stack">
+            {section.entries.map((entry) => (
+              <article class="resume-entry">
+                <div class="resume-entry-top">
+                  <div>
+                    <h3>{entry.title}</h3>
+                    <p class="entry-org">
+                      {entry.organization} · {entry.location}
+                    </p>
+                  </div>
+                  <span class="entry-date">
+                    {entry.start} - {entry.end}
+                  </span>
+                </div>
+                <p>{entry.description}</p>
+                <ul class="bullet-list compact">
+                  {entry.highlights.map((highlight) => <li>{highlight}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

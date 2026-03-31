@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile, siteConfig } from "../data/site";
+---
+
+<BaseLayout title={`About | ${siteConfig.title}`} description="About Tobias Bergdahl Persson">
+  <section class="shell page-intro narrow">
+    <span class="eyebrow">About</span>
+    <h1>A personal introduction with room for curiosity, context, and future direction.</h1>
+  </section>
+
+  <section class="shell about-grid">
+    <div class="portrait-card reveal">
+      <img src={profile.portrait} alt={profile.name} class="profile-mark" />
+      <div>
+        <h2>{profile.name}</h2>
+        <p class="subtle-copy">{profile.headline}</p>
+        <p class="subtle-copy">{profile.location}</p>
+      </div>
+    </div>
+
+    <div class="about-copy reveal reveal-delay-1">
+      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="shell split-section about-bottom">
+    <div class="copy-card reveal">
+      <span class="eyebrow">Interests</span>
+      <div class="focus-list">
+        {profile.interests.map((interest) => <div class="focus-item">{interest}</div>)}
+      </div>
+    </div>
+
+    <div class="copy-card reveal reveal-delay-1">
+      <span class="eyebrow">Links</span>
+      <div class="link-stack">
+        {
+          profile.links.map((link) => (
+            <a href={link.href} class="external-link-card" target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+              <span>{link.label}</span>
+              <strong>{link.value}</strong>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

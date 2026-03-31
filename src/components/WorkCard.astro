@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+const { work } = Astro.props as { work: CollectionEntry<"works"> };
+
+const { data } = work;
+const href = `/works/${work.slug}`;
+const coverClass = `cover-${data.coverStyle}`;
+const dateLabel = data.date.toLocaleDateString("en-US", {
+  month: "short",
+  year: "numeric"
+});
+---
+
+<a href={href} class="work-card reveal-item" data-discipline={data.discipline} data-date={data.date.toISOString()}>
+  <div class:list={["work-cover", coverClass]}>
+    {
+      data.coverStyle === "image" && data.coverImage ? (
+        <img src={data.coverImage} alt="" class="work-cover-image" loading="lazy" />
+      ) : null
+    }
+    {
+      data.coverStyle === "equation" ? (
+        <div class="equation-lockup">
+          <span>{data.coverEquation}</span>
+        </div>
+      ) : null
+    }
+    <span class="cover-chip">{data.type}</span>
+  </div>
+
+  <div class="work-copy">
+    <div class="work-meta-row">
+      <span class="discipline-pill">{data.discipline}</span>
+      <div class="tag-row">
+        {data.tags.slice(0, 2).map((tag) => <span class="micro-tag">{tag}</span>)}
+      </div>
+    </div>
+
+    <h3>{data.title}</h3>
+    <p>{data.summary}</p>
+
+    <div class="work-footer">
+      <span>{dateLabel}</span>
+      {data.pages ? <span>{data.pages} pages</span> : null}
+    </div>
+  </div>
+</a>

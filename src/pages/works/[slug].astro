@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig } from "../../data/site";
+
+export async function getStaticPaths() {
+  const works = await getCollection("works");
+
+  return works.map((work) => ({
+    params: { slug: work.slug },
+    props: { work }
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+
+const dateLabel = work.data.date.toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric"
+});
+---
+
+<BaseLayout title={`${work.data.title} | ${siteConfig.title}`} description={work.data.summary}>
+  <article class="shell work-article">
+    <a href="/works" class="back-link">Back to Original Works</a>
+
+    <header class="work-header reveal">
+      <div class="work-topline">
+        <span class="discipline-pill">{work.data.discipline}</span>
+        <span class="micro-tag">{work.data.type}</span>
+      </div>
+      <h1>{work.data.title}</h1>
+      <div class="detail-meta">
+        <span>{dateLabel}</span>
+        {work.data.pages ? <span>{work.data.pages} pages</span> : null}
+      </div>
+      <p class="detail-summary">{work.data.summary}</p>
+      <div class="detail-actions">
+        {work.data.pdfAsset ? <a href={work.data.pdfAsset} class="button-primary" download>Download PDF</a> : null}
+        {work.data.externalUrl ? <a href={work.data.externalUrl} class="button-secondary">External Link</a> : null}
+      </div>
+    </header>
+
+    <section class="insight-grid reveal reveal-delay-1">
+      <div class="insight-card">
+        <span class="eyebrow">Plain English</span>
+        <p>{work.data.plainEnglishSummary}</p>
+      </div>
+      {
+        work.data.originalContribution ? (
+          <div class="insight-card">
+            <span class="eyebrow">Original Contribution</span>
+            <p>{work.data.originalContribution}</p>
+          </div>
+        ) : null
+      }
+      {
+        work.data.useCases.length ? (
+          <div class="insight-card">
+            <span class="eyebrow">Why it matters</span>
+            <ul class="bullet-list compact">
+              {work.data.useCases.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ) : null
+      }
+    </section>
+
+    {
+      work.data.highlights.length ? (
+        <section class="highlight-grid reveal">
+          {work.data.highlights.map((highlight) => (
+            <div class="highlight-card">
+              <span class="eyebrow">{highlight.title}</span>
+              <p>{highlight.body}</p>
+            </div>
+          ))}
+        </section>
+      ) : null
+    }
+
+    <div class="article-prose reveal">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
