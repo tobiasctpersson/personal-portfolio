@@ -12,7 +12,7 @@ export type SocialLink = {
 export type ResumeLogo = {
   src: string;
   alt: string;
-  variant?: "wide" | "square" | "compact" | "seb" | "arkwright" | "nordea";
+  variant?: "wide" | "square" | "compact" | "seb" | "arkwright" | "nordea" | "sse" | "kth" | "ntu";
 };
 
 export type ResumeEntry = {
@@ -105,37 +105,57 @@ export const resumeSections: ResumeSection[] = [
         title: "Stockholm School of Economics",
         organization: "MSc in Finance",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Aug 2023",
+        end: "Jun 2026",
         description: "",
-        highlights: []
+        highlights: ["Corporate Finance, Empirical Finance, and Asset Pricing"],
+        logo: {
+          src: "/logos/sse.png",
+          alt: "Stockholm School of Economics logo",
+          variant: "sse"
+        }
       },
       {
         title: "KTH Royal Institute of Technology",
         organization: "Courses in BSc in Engineering Physics",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Aug 2023",
+        end: "Jun 2026",
         description: "",
-        highlights: []
+        highlights: ["Thermodynamics, Experimental Physics, and Classical Physics"],
+        logo: {
+          src: "/logos/kth.png",
+          alt: "KTH Royal Institute of Technology logo",
+          variant: "kth"
+        }
       },
       {
         title: "Stockholm School of Economics",
         organization: "BSc in Business & Economics",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Aug 2020",
+        end: "Jun 2023",
         description: "",
-        highlights: []
+        highlights: ["Data Analytics, Accounting, and Macroeconomics"],
+        logo: {
+          src: "/logos/sse.png",
+          alt: "Stockholm School of Economics logo",
+          variant: "sse"
+        }
       },
       {
         title: "Nanyang Technological University",
         organization: "Exchange Studies, School of Computer Science & Engineering",
         location: "Singapore",
-        start: "2025",
-        end: "2026",
+        start: "Aug 2022",
+        end: "Dec 2022",
         description: "",
-        highlights: []
+        highlights: ["Artificial Intelligence, Python, and C-Programming"],
+        logo: {
+          src: "/logos/ntu.png",
+          alt: "Nanyang Technological University logo",
+          variant: "ntu"
+        }
       }
     ]
   },
@@ -146,14 +166,14 @@ export const resumeSections: ResumeSection[] = [
         title: "Norvestor",
         organization: "Investment Intern · Nordic Mid-market Private Equity",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Oct 2025",
+        end: "Jan 2026",
         description:
-          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+          "Norvestor is a Nordic private equity firm managing approximately EUR 5.4 billion in assets, focused on investing in mid-market companies known as the most active buy-and-build investor in the Nordics.",
         highlights: [
-          "Designed a reproducible data preparation and modelling workflow.",
-          "Compared benchmark and tree-based model families.",
-          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+          "Assisted investment professionals in evaluating and underwriting new buyout and growth opportunities.",
+          "Built a complex precedent transaction analysis model rolled-out to the deal team.",
+          "Developed a European M&A expansion pipeline for a portfolio company, producing a shortlist of 300 companies across three major European markets in just five days."
         ],
         logo: {
           src: "/logos/norvestor.png",
@@ -165,14 +185,14 @@ export const resumeSections: ResumeSection[] = [
         title: "SEB Corporate Finance",
         organization: "Investment Banking Intern · Nordic M&A",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Aug 2025",
+        end: "Oct 2025",
         description:
-          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+          "SEB Corporate Finance is a leading Nordic investment banking advisory unit providing strategic advice on mergers and acquisitions, equity and debt capital markets, and other financial transactions to corporate and institutional clients.",
         highlights: [
-          "Designed a reproducible data preparation and modelling workflow.",
-          "Compared benchmark and tree-based model families.",
-          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+          "Supported execution of M&A and IPO transactions through underwriting and preparation of client materials.",
+          "Engaged with a Managing Director and VP on a high-profile M&A mandate for a major Swedish corporation.",
+          "Primary author of a 150-page Information Memorandum for a major global Swedish corporation, working directly with the client and coordinating across multiple investment banks."
         ],
         logo: {
           src: "/logos/seb-corporate-finance.png",
@@ -184,14 +204,14 @@ export const resumeSections: ResumeSection[] = [
         title: "Arkwright Consulting",
         organization: "Associate Intern · Management Consulting",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Mar 2025",
+        end: "May 2025",
         description:
-          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+          "Arkwright Consulting is a Nordic management consulting firm that advises leading corporations and private equity clients on strategy, growth, digital transformation, and performance improvement.",
         highlights: [
-          "Designed a reproducible data preparation and modelling workflow.",
-          "Compared benchmark and tree-based model families.",
-          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+          "Collaborated with senior consultants to develop and refine CDDs, business models, and financial projections.",
+          "Independently led a project later featured in national media, including TV4 Nyhetsmorgon and Dagens Industri.",
+          "Synthesized a concrete 120-page 2030 business plan for a major Swedish insurance company."
         ],
         logo: {
           src: "/logos/arkwright.svg",
@@ -203,14 +223,14 @@ export const resumeSections: ResumeSection[] = [
         title: "Nordic Real Estate Partners",
         organization: "Investment Intern · Real Estate Private Equity",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Aug 2024",
+        end: "Dec 2024",
         description:
-          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+          "Nordic Real Estate Partners (NREP) is a leading real estate private equity investor, overseeing approximately EUR 19-20 billion in AUM and specializing in sustainable urban development and innovative property investments.",
         highlights: [
-          "Designed a reproducible data preparation and modelling workflow.",
-          "Compared benchmark and tree-based model families.",
-          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+          "Managed underwriting modeling, market analysis, and participated in different stages of deal-making.",
+          "Facilitated market research by developing a statistical model in MS Excel and VBA to forecast supply and demand.",
+          "Mapped out all ~100 PE real estate investors in the Nordic region and their holdings to analyze potential entry opportunities."
         ],
         logo: {
           src: "/logos/nrep.png",
@@ -222,14 +242,14 @@ export const resumeSections: ResumeSection[] = [
         title: "Nordea",
         organization: "Summer Analyst · LC&I and Corporate Banking",
         location: "Stockholm, Sweden",
-        start: "2025",
-        end: "2026",
+        start: "Jul 2023",
+        end: "Sep 2023",
         description:
-          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+          "Nordea LC&I and Corporate Banking is the corporate banking arm of Nordea that provides large corporates and institutional clients with lending, transaction banking, and tailored financial solutions across the Nordic region.",
         highlights: [
-          "Designed a reproducible data preparation and modelling workflow.",
-          "Compared benchmark and tree-based model families.",
-          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+          "Computed Nordea's total Scope 3 emissions through diligent analysis across ~20 main industries.",
+          "Spearheaded research and data collection, enhancing research efficiency by 6x compared to previous year.",
+          "Developed frameworks to quantify financed emissions, aligned with regulatory standards (e.g. PCAF / EU taxonomy)."
         ],
         logo: {
           src: "/logos/nordea.png",

@@ -862,7 +862,7 @@ p {
 }
 
 .cv-section {
-  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 2rem;
   padding-top: 1.05rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -875,7 +875,8 @@ p {
 
 .cv-section-head .eyebrow {
   color: var(--gold);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 
 .cv-section .resume-entry-stack {
@@ -925,7 +926,8 @@ p {
   min-width: 0;
 }
 
-.cv-experience-stack {
+.cv-experience-stack,
+.cv-education-stack {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
@@ -934,7 +936,8 @@ p {
   margin-top: 0.15rem;
 }
 
-.cv-experience-row {
+.cv-experience-row,
+.cv-education-row {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
@@ -1007,6 +1010,18 @@ p {
   width: clamp(6.2rem, 7vw, 7rem);
 }
 
+.cv-experience-logo-mark.cv-experience-logo-sse {
+  width: clamp(6.9rem, 8.2vw, 7.8rem);
+}
+
+.cv-experience-logo-mark.cv-experience-logo-kth {
+  width: clamp(6.8rem, 8vw, 7.6rem);
+}
+
+.cv-experience-logo-mark.cv-experience-logo-ntu {
+  width: clamp(7rem, 8.2vw, 7.9rem);
+}
+
 .cv-experience-logo-image {
   display: block;
   position: relative;
@@ -1041,20 +1056,58 @@ p {
   max-height: 1.48rem;
 }
 
+.cv-education-row .cv-experience-logo-column {
+  padding: 0.38rem 0;
+}
+
+.cv-education-row .cv-experience-logo-mark {
+  min-height: 5.15rem;
+}
+
+.cv-education-row .cv-experience-logo-mark.cv-experience-logo-sse {
+  width: clamp(11.5rem, 13vw, 12.8rem);
+}
+
+.cv-education-row .cv-experience-logo-mark.cv-experience-logo-kth {
+  width: clamp(11.6rem, 13.2vw, 12.9rem);
+}
+
+.cv-education-row .cv-experience-logo-mark.cv-experience-logo-ntu {
+  width: clamp(12.5rem, 14.3vw, 13.8rem);
+}
+
+.cv-education-row .cv-experience-logo-sse .cv-experience-logo-image {
+  max-height: 3.04rem;
+}
+
+.cv-education-row .cv-experience-logo-kth .cv-experience-logo-image {
+  max-height: 3.04rem;
+}
+
+.cv-education-row .cv-experience-logo-ntu .cv-experience-logo-image {
+  max-height: 3.38rem;
+}
+
 .cv-experience-row:hover .cv-experience-logo-mark::before,
-.cv-experience-row:focus-within .cv-experience-logo-mark::before {
+.cv-experience-row:focus-within .cv-experience-logo-mark::before,
+.cv-education-row:hover .cv-experience-logo-mark::before,
+.cv-education-row:focus-within .cv-experience-logo-mark::before {
   opacity: 1;
   transform: scale(1.04);
 }
 
 .cv-experience-row:hover .cv-experience-logo-mark::after,
-.cv-experience-row:focus-within .cv-experience-logo-mark::after {
+.cv-experience-row:focus-within .cv-experience-logo-mark::after,
+.cv-education-row:hover .cv-experience-logo-mark::after,
+.cv-education-row:focus-within .cv-experience-logo-mark::after {
   opacity: 0.55;
   transform: translateX(18%) skewX(-14deg);
 }
 
 .cv-experience-row:hover .cv-experience-logo-image,
-.cv-experience-row:focus-within .cv-experience-logo-image {
+.cv-experience-row:focus-within .cv-experience-logo-image,
+.cv-education-row:hover .cv-experience-logo-image,
+.cv-education-row:focus-within .cv-experience-logo-image {
   opacity: 1;
   filter: brightness(0) saturate(100%) invert(76%) sepia(46%) saturate(714%) hue-rotate(351deg) brightness(101%) contrast(93%) drop-shadow(0 0 0.8rem rgba(242, 191, 94, 0.22));
 }
@@ -1133,6 +1186,18 @@ p {
   min-height: 14.4rem;
 }
 
+.cv-section-experience .cv-entry > p {
+  max-width: none;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.cv-section-experience .cv-entry .bullet-list.compact {
+  max-width: none;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
 .cv-section-education .resume-entry-stack,
 .cv-section-experience .resume-entry-stack {
   gap: 0.45rem;
@@ -1153,6 +1218,13 @@ p {
 
 .cv-section-education .cv-entry .entry-org {
   min-height: 0;
+}
+
+.cv-section-education .cv-entry .bullet-list.compact {
+  min-height: 0;
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .cv-section-education .cv-entry,
@@ -3019,9 +3091,22 @@ p {
     white-space: normal;
   }
 
-  .cv-experience-stack {
+  .cv-experience-stack,
+  .cv-education-stack {
     grid-template-columns: 148px minmax(0, 1fr);
     column-gap: 1.35rem;
+  }
+
+  .cv-education-row .cv-experience-logo-mark.cv-experience-logo-sse {
+    width: clamp(10rem, 34vw, 11.2rem);
+  }
+
+  .cv-education-row .cv-experience-logo-mark.cv-experience-logo-kth {
+    width: clamp(10.2rem, 35vw, 11.4rem);
+  }
+
+  .cv-education-row .cv-experience-logo-mark.cv-experience-logo-ntu {
+    width: clamp(11.1rem, 37vw, 12.4rem);
   }
 
   .cv-experience-logo-mark.cv-experience-logo-wide {
@@ -3098,7 +3183,9 @@ p {
   }
 
   .cv-experience-stack,
-  .cv-experience-row {
+  .cv-experience-row,
+  .cv-education-stack,
+  .cv-education-row {
     grid-template-columns: 1fr;
     row-gap: 0.45rem;
   }
@@ -3115,10 +3202,21 @@ p {
   .cv-experience-logo-mark.cv-experience-logo-seb,
   .cv-experience-logo-mark.cv-experience-logo-arkwright,
   .cv-experience-logo-mark.cv-experience-logo-nordea,
-  .cv-experience-logo-mark.cv-experience-logo-compact {
-    width: clamp(6.4rem, 34vw, 8rem);
-    min-height: 2.9rem;
+  .cv-experience-logo-mark.cv-experience-logo-compact,
+  .cv-experience-logo-mark.cv-experience-logo-sse,
+  .cv-experience-logo-mark.cv-experience-logo-kth,
+  .cv-experience-logo-mark.cv-experience-logo-ntu {
+    width: clamp(9rem, 46vw, 10.6rem);
+    min-height: 3.25rem;
     margin-inline: 0;
+  }
+
+  .cv-education-row .cv-experience-logo-mark.cv-experience-logo-kth {
+    width: clamp(9.7rem, 49vw, 11.2rem);
+  }
+
+  .cv-education-row .cv-experience-logo-mark.cv-experience-logo-ntu {
+    width: clamp(10.2rem, 51vw, 11.8rem);
   }
 
   .cv-experience-logo-image {
