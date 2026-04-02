@@ -1,7 +1,10 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-const { work } = Astro.props as { work: CollectionEntry<"works"> };
+const { work, variant = "compact" } = Astro.props as {
+  work: CollectionEntry<"works">;
+  variant?: "compact" | "showcase";
+};
 
 const { data } = work;
 const href = `/works/${work.slug}`;
@@ -10,31 +13,54 @@ const dateLabel = data.date.toLocaleDateString("en-US", {
   month: "short",
   year: "numeric"
 });
+
+const disciplineColors: Record<string, string> = {
+  "Quantitative Finance": "var(--blue)",
+  Programming: "var(--pink)",
+  "Applied History": "var(--history-green)"
+};
+
+const disciplineColor = disciplineColors[data.discipline] ?? "var(--blue)";
 ---
 
-<a href={href} class="work-card reveal-item" data-discipline={data.discipline} data-date={data.date.toISOString()}>
-  <div class:list={["work-cover", coverClass]}>
+<a
+  href={href}
+  class:list={["work-card", "reveal-item", `work-card-${variant}`]}
+  data-work-card
+  data-discipline={data.discipline}
+  data-date={data.date.toISOString()}
+  data-slug={work.slug}
+>
+  <div class:list={["work-cover", coverClass, data.coverImageDisplay === "framed" && "work-cover-framed"]}>
     {
       data.coverStyle === "image" && data.coverImage ? (
-        <img src={data.coverImage} alt="" class="work-cover-image" loading="lazy" />
+        data.coverImageDisplay === "framed" ? (
+          <div class="paper-thumb-frame">
+            <img src={data.coverImage} alt="" class="work-cover-image work-cover-image-framed" loading="lazy" />
+          </div>
+        ) : (
+          <img src={data.coverImage} alt="" class="work-cover-image" loading="lazy" />
+        )
       ) : null
     }
     {
-      data.coverStyle === "equation" ? (
+      data.coverStyle === "equation" && data.coverEquation ? (
         <div class="equation-lockup">
-          <span>{data.coverEquation}</span>
+          <span class="equation-source">{data.coverEquation}</span>
         </div>
       ) : null
     }
     <span class="cover-chip">{data.type}</span>
   </div>
 
-  <div class="work-copy">
+  <div class:list={["work-copy", `work-copy-${variant}`]}>
     <div class="work-meta-row">
-      <span class="discipline-pill">{data.discipline}</span>
-      <div class="tag-row">
-        {data.tags.slice(0, 2).map((tag) => <span class="micro-tag">{tag}</span>)}
-      </div>
+      <span class="discipline-pill" style={`--discipline-color: ${disciplineColor};`}>{data.discipline}</span>
+      {variant === "compact" ? (
+        <div class="tag-row">
+          {data.tags.slice(0, 2).map((tag) => <span class="micro-tag">{tag}</span>)}
+        </div>
+      ) : null}
     </div>
 
     <h3>{data.title}</h3>

@@ -8,29 +8,33 @@ const works = (await getCollection("works")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
-const disciplines = [...new Set(works.map((work) => work.data.discipline))];
+const filters = ["All", "Quantitative Finance", "Programming", "Applied History"];
 ---
 
 <BaseLayout title={`Original Works | ${siteConfig.title}`} description="Academic original works by Tobias Bergdahl Persson">
-  <section class="shell page-intro">
-    <span class="eyebrow">Original Works</span>
-    <h1>Academic work presented with enough structure to be read, understood, and revisited.</h1>
-    <p class="lede">
-      This archive starts with the MSc thesis and supporting academic projects. The system is already
-      built to expand as new work is added.
-    </p>
+  <section class="shell works-page-intro">
+    <h1 class="works-page-title">Original Works</h1>
+    <p class="works-page-subtitle">Research papers, technical projects, and other works.</p>
   </section>
 
-  <section class="shell filters-section">
-    <div class="filter-bar">
+  <section class="shell works-filters-section">
+    <div class="filter-bar works-filter-bar">
       <div class="pill-group" data-filter-bar>
-        <button type="button" class="filter-pill active" data-filter="all">All</button>
-        {disciplines.map((discipline) => <button type="button" class="filter-pill" data-filter={discipline}>{discipline}</button>)}
+        {
+          filters.map((filter, index) => (
+            <button
+              type="button"
+              class:list={["filter-pill", "works-filter-pill", { active: index === 0 }]}
+              data-filter={index === 0 ? "all" : filter}
+            >
+              {filter}
+            </button>
+          ))
+        }
       </div>
 
-      <label class="sort-wrap">
-        <span>Sort</span>
-        <select class="sort-select" data-sort>
+      <label class="sort-wrap works-sort-wrap">
+        <select class="sort-select works-sort-select" data-sort>
           <option value="newest">Newest</option>
           <option value="oldest">Oldest</option>
         </select>
@@ -38,13 +42,62 @@ const disciplines = [...new Set(works.map((work) => work.data.discipline))];
     </div>
   </section>
 
-  <section class="shell">
-    <div class="works-list reveal-stagger" data-works-list>
-      {works.map((work) => <WorkCard work={work} />)}
+  <section class="shell works-page-section">
+    <div class="works-page-list reveal-stagger" data-works-list>
+      {works.map((work) => <WorkCard work={work} variant="showcase" />)}
     </div>
   </section>
 
   <script>
-    import "../../scripts/works-index";
+    const setupWorksPage = () => {
+      const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+      const workCards = Array.from(document.querySelectorAll("[data-work-card]"));
+      const sortSelect = document.querySelector("[data-sort]");
+      const worksList = document.querySelector("[data-works-list]");
+
+      if (!filterButtons.length || !workCards.length || !(worksList instanceof HTMLElement)) {
+        return;
+      }
+
+      const applyFilter = (filter: string) => {
+        workCards.forEach((card) => {
+          const discipline = card.getAttribute("data-discipline") || "";
+          const show = filter === "all" || discipline === filter;
+          if (!(card instanceof HTMLElement)) return;
+          card.style.display = show ? "grid" : "none";
+        });
+      };
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          applyFilter(button.getAttribute("data-filter") || "all");
+        });
+      });
+
+      if (sortSelect instanceof HTMLSelectElement) {
+        sortSelect.addEventListener("change", () => {
+          const cards = Array.from(worksList.querySelectorAll("[data-work-card]"));
+          cards.sort((first, second) => {
+            const firstDate = first.getAttribute("data-date") || "";
+            const secondDate = second.getAttribute("data-date") || "";
+            return sortSelect.value === "oldest"
+              ? firstDate.localeCompare(secondDate)
+              : secondDate.localeCompare(firstDate);
+          });
+
+          cards.forEach((card) => worksList.appendChild(card));
+        });
+      }
+
+      applyFilter("all");
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setupWorksPage, { once: true });
+    } else {
+      setupWorksPage();
+    }
   </script>
 </BaseLayout>

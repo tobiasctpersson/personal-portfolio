@@ -1,16 +1,31 @@
 ---
-import { siteConfig } from "../data/site";
+import { profile, siteConfig } from "../data/site";
 ---
 
 <footer class="site-footer">
   <div class="shell footer-shell">
-    <div class="footer-signature">
-      <span>{siteConfig.title}</span>
-      <span class="footer-divider">/</span>
-      <a href={siteConfig.footerLink.href} target="_blank" rel="noreferrer">
-        {siteConfig.footerLink.label}
+    <div class="footer-primary">
+      <span class="footer-kicker">Portfolio</span>
+      <h2 class="footer-name">{profile.name}</h2>
+      <div class="footer-lines">
+        <span>MSc in Finance at the Stockholm School of Economics</span>
+        <span>BSc in Business &amp; Economics at the Stockholm School of Economics</span>
+      </div>
+    </div>
+
+    <div class="footer-contact">
+      <a class="footer-contact-link" href={`mailto:${profile.email}`}>
+        {profile.email}
+      </a>
+      <span class="footer-contact-link footer-contact-text">+46 70-577 29 66</span>
+      <a
+        class="footer-contact-link"
+        href={siteConfig.footerLink.href}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {siteConfig.footerLink.label} <span aria-hidden="true">↗</span>
       </a>
     </div>
-    <span class="footer-year">{new Date().getFullYear()}</span>
   </div>
 </footer>

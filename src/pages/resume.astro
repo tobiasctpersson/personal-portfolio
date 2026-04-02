@@ -3,53 +3,157 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile, resumeSections, siteConfig } from "../data/site";
 ---
 
-<BaseLayout title={`Resume | ${siteConfig.title}`} description="Narrative resume for Tobias Bergdahl Persson">
-  <section class="shell page-intro narrow">
-    <span class="eyebrow">Resume</span>
-    <h1>A readable timeline of experience, education, and research direction.</h1>
-    <p class="lede">
-      This page is designed to work as both a narrative overview and a launch point for the downloadable
-      CV.
-    </p>
-    <a href="/resume.pdf" class="button-primary" download>Download CV PDF</a>
+<BaseLayout title={`Curriculum Vitae | ${siteConfig.title}`} description="Narrative resume for Tobias Bergdahl Persson">
+  <section class="shell works-page-intro cv-intro">
+    <div class="cv-intro-copy">
+      <h1 class="works-page-title">Curriculum Vitae</h1>
+      <p class="lede">
+        Showcasing my educational background, work experience, and achievements
+      </p>
+    </div>
+    <a href="/resume.pdf" class="button-primary cv-download-button" download>Download CV PDF</a>
   </section>
 
-  <section class="shell resume-summary reveal">
-    <div class="summary-card">
-      <span class="eyebrow">Profile</span>
-      <h2>{profile.headline}</h2>
-      <p>{profile.intro}</p>
+  <section class="shell works-page-section resume-summary cv-summary reveal">
+    <div class="cv-profile-card">
+      <div class="cv-profile-main">
+        <span class="eyebrow">Profile</span>
+        <h2>{profile.headline}</h2>
+        <p>{profile.intro}</p>
+      </div>
+      <div class="cv-profile-meta">
+        <div class="cv-meta-item">
+          <span class="cv-meta-label">Location</span>
+          <span>{profile.location}</span>
+        </div>
+        <div class="cv-meta-item">
+          <span class="cv-meta-label">Email</span>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+        <div class="cv-meta-item">
+          <span class="cv-meta-label">Focus</span>
+          <ul class="cv-focus-list">
+            {profile.focusAreas.map((area) => <li>{area}</li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="shell resume-sections">
+  <section class="shell works-page-section resume-sections cv-sections">
     {
       resumeSections.map((section, index) => (
-        <div class:list={["resume-section", "reveal", { "reveal-delay-1": index % 2 === 1 }]}>
-          <div class="resume-section-head">
+        <div
+          class:list={[
+            "resume-section",
+            "cv-section",
+            "reveal",
+            {
+              "reveal-delay-1": index % 2 === 1,
+              "cv-section-education": section.section === "Education",
+              "cv-section-experience": section.section === "Experience",
+            },
+          ]}
+        >
+          <div class="resume-section-head cv-section-head">
             <span class="eyebrow">{section.section}</span>
           </div>
-          <div class="resume-entry-stack">
-            {section.entries.map((entry) => (
-              <article class="resume-entry">
-                <div class="resume-entry-top">
-                  <div>
-                    <h3>{entry.title}</h3>
-                    <p class="entry-org">
-                      {entry.organization} · {entry.location}
-                    </p>
-                  </div>
-                  <span class="entry-date">
-                    {entry.start} - {entry.end}
-                  </span>
-                </div>
-                <p>{entry.description}</p>
-                <ul class="bullet-list compact">
-                  {entry.highlights.map((highlight) => <li>{highlight}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
+          {
+            section.section === "Experience" ? (
+              <div class="cv-experience-stack">
+                {section.entries.map((entry) => {
+                  const [entryRole, ...entryOrganizationParts] = entry.organization.split(" · ");
+                  const entryOrganization = entryOrganizationParts.join(" · ");
+                  const hasRoleBadge = entryOrganizationParts.length > 0;
+
+                  return (
+                    <div class="cv-experience-row">
+                      <div class="cv-experience-logo-column">
+                        {entry.logo && (
+                          <div class:list={["cv-experience-logo-mark", entry.logo.variant && `cv-experience-logo-${entry.logo.variant}`]}>
+                            <img
+                              src={entry.logo.src}
+                              alt={entry.logo.alt}
+                              class="cv-experience-logo-image"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <article class="resume-entry cv-entry">
+                        <div class="resume-entry-top">
+                          <div class="cv-entry-main">
+                            <h3>{entry.title}</h3>
+                            <p class="entry-org">
+                              {hasRoleBadge ? (
+                                <>
+                                  <span class="entry-role-badge">{entryRole}</span>
+                                  <span class="entry-org-separator" aria-hidden="true"></span>
+                                  <span>{entryOrganization}</span>
+                                </>
+                              ) : (
+                                entry.organization
+                              )}
+                            </p>
+                          </div>
+                          <div class="resume-entry-meta">
+                            <span class="entry-date">{[entry.start, entry.end].filter(Boolean).join(" - ")}</span>
+                            <span class="entry-location">{entry.location}</span>
+                          </div>
+                        </div>
+                        {entry.description && <p>{entry.description}</p>}
+                        {entry.highlights.length > 0 && (
+                          <ul class="bullet-list compact">
+                            {entry.highlights.map((highlight) => <li>{highlight}</li>)}
+                          </ul>
+                        )}
+                      </article>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div class="resume-entry-stack">
+                {section.entries.map((entry) => {
+                  const [entryRole, ...entryOrganizationParts] = entry.organization.split(" · ");
+                  const entryOrganization = entryOrganizationParts.join(" · ");
+                  const hasRoleBadge = section.section === "Experience" && entryOrganizationParts.length > 0;
+
+                  return (
+                    <article class="resume-entry cv-entry">
+                      <div class="resume-entry-top">
+                        <div class="cv-entry-main">
+                          <h3>{entry.title}</h3>
+                          <p class="entry-org">
+                            {hasRoleBadge ? (
+                              <>
+                                <span class="entry-role-badge">{entryRole}</span>
+                                <span class="entry-org-separator" aria-hidden="true"></span>
+                                <span>{entryOrganization}</span>
+                              </>
+                            ) : (
+                              entry.organization
+                            )}
+                          </p>
+                        </div>
+                        <div class="resume-entry-meta">
+                          <span class="entry-date">{[entry.start, entry.end].filter(Boolean).join(" - ")}</span>
+                          <span class="entry-location">{entry.location}</span>
+                        </div>
+                      </div>
+                      {entry.description && <p>{entry.description}</p>}
+                      {entry.highlights.length > 0 && (
+                        <ul class="bullet-list compact">
+                          {entry.highlights.map((highlight) => <li>{highlight}</li>)}
+                        </ul>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )
+          }
         </div>
       ))
     }

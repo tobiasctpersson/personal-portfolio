@@ -9,6 +9,12 @@ export type SocialLink = {
   value: string;
 };
 
+export type ResumeLogo = {
+  src: string;
+  alt: string;
+  variant?: "wide" | "square" | "compact" | "seb" | "arkwright" | "nordea";
+};
+
 export type ResumeEntry = {
   title: string;
   organization: string;
@@ -17,6 +23,7 @@ export type ResumeEntry = {
   end: string;
   description: string;
   highlights: string[];
+  logo?: ResumeLogo;
 };
 
 export type ResumeSection = {
@@ -32,24 +39,29 @@ export const siteConfig = {
   url: "https://example.com",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Resume", href: "/resume" },
+    { label: "Curriculum Vitae", href: "/resume" },
     { label: "Original Works", href: "/works" },
+    { label: "Travel Record", href: "/countries-visited" },
     { label: "About", href: "/about" }
   ] satisfies NavItem[],
   footerLink: {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/"
+    href: "https://www.linkedin.com/in/tobias-ct-persson-759207218"
   },
-  featuredWorkSlugs: ["mhar-thesis", "volatility-benchmarking"]
+  featuredWorkSlugs: ["mhar-thesis", "robustness-of-return-predictability"]
 };
 
 export const profile = {
   name: "Tobias Bergdahl Persson",
-  headline: "Research-minded builder working across finance, data, and machine learning.",
+  headline: "Research-minded builder",
   intro:
     "I like turning technical questions into clear systems, whether that means academic research, data products, or analytical tools. This portfolio is where I collect the work that best represents how I think and what I care about building.",
+  homeDescription: [
+    "I am a Stockholm-based finance student with a strong interest in investing, quantitative analysis, and the kind of technical work that turns ambiguity into something measurable.",
+    "Across internships, research projects, and independent work, I tend to gravitate toward problems that reward rigor, judgment, and clear communication. This site is where those threads come together."
+  ],
   location: "Stockholm, Sweden",
-  email: "tobias@example.com",
+  email: "tobias.ct.persson@outlook.com",
   portrait: "/profile-mark.svg",
   focusAreas: [
     "Quantitative research and financial modelling",
@@ -69,12 +81,12 @@ export const profile = {
   links: [
     {
       label: "Email",
-      href: "mailto:tobias@example.com",
-      value: "tobias@example.com"
+      href: "mailto:tobias.ct.persson@outlook.com",
+      value: "tobias.ct.persson@outlook.com"
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/",
+      href: "https://www.linkedin.com/in/tobias-ct-persson-759207218",
       value: "Professional profile"
     },
     {
@@ -87,31 +99,53 @@ export const profile = {
 
 export const resumeSections: ResumeSection[] = [
   {
-    section: "Experience",
+    section: "Education",
     entries: [
       {
-        title: "Quantitative Research and Analytics Projects",
-        organization: "Academic and applied work",
-        location: "Stockholm",
-        start: "2024",
-        end: "Present",
-        description:
-          "Worked on forecasting, model comparison, and data-heavy analytical workflows with a strong focus on reproducibility and decision usefulness.",
-        highlights: [
-          "Built benchmark pipelines for HAR-family and tree-based volatility models.",
-          "Structured experiments to compare interpretable baselines with more flexible machine learning approaches.",
-          "Translated technical results into concise narratives and visual summaries."
-        ]
+        title: "Stockholm School of Economics",
+        organization: "MSc in Finance",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description: "",
+        highlights: []
+      },
+      {
+        title: "KTH Royal Institute of Technology",
+        organization: "Courses in BSc in Engineering Physics",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description: "",
+        highlights: []
+      },
+      {
+        title: "Stockholm School of Economics",
+        organization: "BSc in Business & Economics",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description: "",
+        highlights: []
+      },
+      {
+        title: "Nanyang Technological University",
+        organization: "Exchange Studies, School of Computer Science & Engineering",
+        location: "Singapore",
+        start: "2025",
+        end: "2026",
+        description: "",
+        highlights: []
       }
     ]
   },
   {
-    section: "Education",
+    section: "Experience",
     entries: [
       {
-        title: "MSc Thesis",
-        organization: "Original research project",
-        location: "Stockholm",
+        title: "Norvestor",
+        organization: "Investment Intern · Nordic Mid-market Private Equity",
+        location: "Stockholm, Sweden",
         start: "2025",
         end: "2026",
         description:
@@ -120,7 +154,88 @@ export const resumeSections: ResumeSection[] = [
           "Designed a reproducible data preparation and modelling workflow.",
           "Compared benchmark and tree-based model families.",
           "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
-        ]
+        ],
+        logo: {
+          src: "/logos/norvestor.png",
+          alt: "Norvestor logo",
+          variant: "wide"
+        }
+      },
+      {
+        title: "SEB Corporate Finance",
+        organization: "Investment Banking Intern · Nordic M&A",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description:
+          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+        highlights: [
+          "Designed a reproducible data preparation and modelling workflow.",
+          "Compared benchmark and tree-based model families.",
+          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+        ],
+        logo: {
+          src: "/logos/seb-corporate-finance.png",
+          alt: "SEB Corporate Finance logo",
+          variant: "seb"
+        }
+      },
+      {
+        title: "Arkwright Consulting",
+        organization: "Associate Intern · Management Consulting",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description:
+          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+        highlights: [
+          "Designed a reproducible data preparation and modelling workflow.",
+          "Compared benchmark and tree-based model families.",
+          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+        ],
+        logo: {
+          src: "/logos/arkwright.svg",
+          alt: "Arkwright Consulting logo",
+          variant: "arkwright"
+        }
+      },
+      {
+        title: "Nordic Real Estate Partners",
+        organization: "Investment Intern · Real Estate Private Equity",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description:
+          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+        highlights: [
+          "Designed a reproducible data preparation and modelling workflow.",
+          "Compared benchmark and tree-based model families.",
+          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+        ],
+        logo: {
+          src: "/logos/nrep.png",
+          alt: "Nordic Real Estate Partners logo",
+          variant: "wide"
+        }
+      },
+      {
+        title: "Nordea",
+        organization: "Summer Analyst · LC&I and Corporate Banking",
+        location: "Stockholm, Sweden",
+        start: "2025",
+        end: "2026",
+        description:
+          "Completed a thesis centered on realized volatility forecasting and MHAR-style feature construction, with an emphasis on empirical comparison and practical forecasting quality.",
+        highlights: [
+          "Designed a reproducible data preparation and modelling workflow.",
+          "Compared benchmark and tree-based model families.",
+          "Produced a thesis artifact that can be presented both academically and to non-specialist readers."
+        ],
+        logo: {
+          src: "/logos/nordea.png",
+          alt: "Nordea logo",
+          variant: "nordea"
+        }
       }
     ]
   },

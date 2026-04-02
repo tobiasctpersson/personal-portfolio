@@ -1,0 +1,243 @@
+---
+// @ts-expect-error Astro can read this at build time even though Node types are not enabled in astro check.
+import { readFile } from "node:fs/promises";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../data/site";
+
+const visitedCountries = [
+  "United States",
+  "Spain",
+  "Portugal",
+  "France",
+  "Italy",
+  "Sweden",
+  "Norway",
+  "Denmark",
+  "Netherlands",
+  "Germany",
+  "Belgium",
+  "Austria",
+  "Switzerland",
+  "Tanzania",
+  "Thailand",
+  "Indonesia",
+  "India",
+  "China",
+  "Morocco",
+  "Singapore",
+  "Malaysia",
+  "Vietnam",
+  "United Arab Emirates",
+  "Vatican City",
+  "United Kingdom",
+];
+const totalCountries = 195;
+const visitedProgress = (visitedCountries.length / totalCountries) * 100;
+const worldMapSvg = (await readFile(new URL("../../public/maps/world-map.svg", import.meta.url), "utf-8"))
+  .replace(/<\?xml[\s\S]*?\?>\s*/u, "")
+  .replace(
+    "<svg ",
+    '<svg class="countries-map-svg" data-countries-map-svg viewBox="0 0 2756 1399" preserveAspectRatio="xMidYMid meet" '
+  )
+  .replace(/\swidth="2756"/u, "")
+  .replace(/\sheight="1399"/u, "");
+---
+
+<BaseLayout
+  title={`Travel Record | ${siteConfig.title}`}
+  description="A world map that will gradually mark the countries Tobias Bergdahl Persson has visited."
+>
+  <section class="shell works-page-intro">
+    <h1 class="works-page-title">Travel Record</h1>
+    <p class="works-page-subtitle">
+      An interactive map highlighting my past travels and future destinations.
+    </p>
+  </section>
+
+  <section class="shell works-page-section countries-summary-row reveal-stagger">
+    <div class="copy-card countries-side-card countries-side-card-compact countries-side-card-featured">
+      <div class="countries-featured-head">
+        <span class="eyebrow">Current State</span>
+        <span class="countries-featured-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="countries-featured-icon-svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 6.5h17"></path>
+            <path d="M6.5 3.5v6"></path>
+            <path d="M17.5 3.5v6"></path>
+            <path d="M4.5 10.5h15v9a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 19.5v-9Z"></path>
+            <path d="M9 14h6"></path>
+            <path d="M12 11v6"></path>
+          </svg>
+        </span>
+      </div>
+      <div class="countries-stat-grid countries-stat-grid-featured">
+        <div class="countries-stat countries-stat-featured">
+          <span class="countries-stat-label">Travel progress</span>
+          <strong>{visitedCountries.length} / {totalCountries}</strong>
+          <span>Countries visited so far</span>
+          <div class="countries-progress" aria-hidden="true">
+            <span class="countries-progress-bar" style={`width: ${visitedProgress}%`}></span>
+          </div>
+          <span class="countries-progress-caption">{visitedProgress.toFixed(1)}% of countries tracked</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card countries-side-card countries-side-card-wide">
+      <span class="eyebrow">Legend</span>
+      <div class="countries-legend">
+        <div class="countries-legend-item">
+          <span class="countries-swatch countries-swatch-visited"></span>
+          <span>Visited countries</span>
+        </div>
+        <div class="countries-legend-item">
+          <span class="countries-swatch countries-swatch-bucketlist"></span>
+          <span>Top 3 countries in bucket list</span>
+        </div>
+        <div class="countries-legend-item">
+          <span class="countries-swatch countries-swatch-unvisited"></span>
+          <span>Countries to visit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card countries-side-card countries-side-card-wide">
+      <span class="eyebrow">Top 3 Countries to Visit</span>
+      <div class="countries-bucketlist">
+        <div class="countries-bucketlist-item">
+          <span class="countries-bucketlist-rank">01</span>
+          <span class="countries-bucketlist-name">Nepal</span>
+        </div>
+        <div class="countries-bucketlist-item">
+          <span class="countries-bucketlist-rank">02</span>
+          <span class="countries-bucketlist-name">Japan</span>
+        </div>
+        <div class="countries-bucketlist-item">
+          <span class="countries-bucketlist-rank">03</span>
+          <span class="countries-bucketlist-name">Canada</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card countries-side-card countries-side-card-wide">
+      <span class="eyebrow">Top 3 Destinations Visited</span>
+      <div class="countries-bucketlist">
+        <div class="countries-bucketlist-item">
+          <span class="countries-bucketlist-rank countries-bucketlist-rank-visited">01</span>
+          <span class="countries-bucketlist-name">Lofoten<span class="countries-bucketlist-suffix">, Norway</span></span>
+        </div>
+        <div class="countries-bucketlist-item">
+          <span class="countries-bucketlist-rank countries-bucketlist-rank-visited">02</span>
+          <span class="countries-bucketlist-name">Jackson Hole<span class="countries-bucketlist-suffix">, Wyoming, United States</span></span>
+        </div>
+        <div class="countries-bucketlist-item">
+          <span class="countries-bucketlist-rank countries-bucketlist-rank-visited">03</span>
+          <span class="countries-bucketlist-name">Hong Kong<span class="countries-bucketlist-suffix">, SAR</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell works-page-section countries-map-shell">
+    <div class="countries-map-card reveal reveal-delay-1">
+      <div class="countries-map-head">
+        <span class="eyebrow">World Map</span>
+      </div>
+      <div class="countries-map-frame" data-countries-map-frame>
+        <div class="countries-map-svg-wrap" set:html={worldMapSvg}></div>
+        <div class="countries-map-tooltip" data-countries-map-tooltip hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const setupCountriesMap = () => {
+      const frame = document.querySelector("[data-countries-map-frame]");
+      const tooltip = document.querySelector("[data-countries-map-tooltip]");
+      const svg = document.querySelector("[data-countries-map-svg]");
+
+      if (!(frame instanceof HTMLElement) || !(tooltip instanceof HTMLElement) || !(svg instanceof SVGSVGElement)) {
+        return;
+      }
+
+      const interactiveSelector = ".land, .independent, .autonomous, .external, .limited, .uninhabited";
+      let activeCountry: Element | null = null;
+
+      const normalizeCountryTitles = () => {
+        const interactiveAreas = svg.querySelectorAll(interactiveSelector);
+
+        interactiveAreas.forEach((area) => {
+          if (!(area instanceof Element)) return;
+          const title = area.querySelector("title");
+          const name = title?.textContent?.trim();
+
+          if (!name) return;
+
+          area.setAttribute("data-country-name", name);
+          title?.remove();
+        });
+      };
+
+      const hideTooltip = () => {
+        tooltip.hidden = true;
+        if (activeCountry instanceof Element) {
+          activeCountry.classList.remove("is-hovered");
+        }
+        activeCountry = null;
+      };
+
+      const placeTooltip = (clientX: number, clientY: number) => {
+        const frameBounds = frame.getBoundingClientRect();
+        const tooltipBounds = tooltip.getBoundingClientRect();
+        const offset = 16;
+        const maxLeft = frameBounds.width - tooltipBounds.width - 12;
+        const maxTop = frameBounds.height - tooltipBounds.height - 12;
+
+        const left = Math.min(Math.max(clientX - frameBounds.left + offset, 12), Math.max(maxLeft, 12));
+        const top = Math.min(Math.max(clientY - frameBounds.top + offset, 12), Math.max(maxTop, 12));
+
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      };
+
+      const showTooltip = (country: Element, clientX: number, clientY: number) => {
+        const name = country?.getAttribute("data-country-name");
+
+        if (!name) {
+          hideTooltip();
+          return;
+        }
+
+        if (activeCountry instanceof Element && activeCountry !== country) {
+          activeCountry.classList.remove("is-hovered");
+        }
+
+        activeCountry = country;
+        activeCountry.classList.add("is-hovered");
+        tooltip.textContent = name;
+        tooltip.hidden = false;
+        placeTooltip(clientX, clientY);
+      };
+
+      normalizeCountryTitles();
+
+      frame.addEventListener("pointermove", (event) => {
+        const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null;
+
+        if (!(target instanceof Element) || !svg.contains(target)) {
+          hideTooltip();
+          return;
+        }
+
+        showTooltip(target, event.clientX, event.clientY);
+      });
+
+      frame.addEventListener("pointerleave", hideTooltip);
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setupCountriesMap, { once: true });
+    } else {
+      setupCountriesMap();
+    }
+  </script>
+</BaseLayout>

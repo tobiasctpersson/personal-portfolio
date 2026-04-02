@@ -1,16 +1,17 @@
 ---
-title: "Tree-Based Models for Volatility Forecasting"
+title: "Norwegian Shelf Explorer"
 slug: "tree-based-volatility"
 date: 2025-10-01
-type: "School Project"
-discipline: "Machine Learning"
+type: "Individual Project"
+discipline: "Programming"
 tags:
   - "Gradient Boosting"
   - "Random Forest"
 summary: "A project comparing tree-based models against more classical forecasting approaches in order to understand when extra flexibility produces genuinely better predictions."
 featured: false
 pages: 18
-coverStyle: "gradient"
+coverImage: "/images/norwegian-shelf-explorer.jpg"
+coverStyle: "image"
 plainEnglishSummary: "This project tests whether tree-based models can capture useful patterns that simpler volatility models miss, while still being evaluated in a disciplined and comparable way."
 originalContribution: "Rather than treating machine learning as automatically superior, the project frames tree-based methods as hypotheses to test against strong baselines."
 useCases:

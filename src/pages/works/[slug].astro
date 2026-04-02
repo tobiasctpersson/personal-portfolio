@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { work } = Astro.props;
 const { Content } = await render(work);
+const isEssayDetail = work.data.type === "Research Essay" && Boolean(work.data.pdfAsset);
 
 const dateLabel = work.data.date.toLocaleDateString("en-US", {
   month: "long",
@@ -23,10 +24,10 @@ const dateLabel = work.data.date.toLocaleDateString("en-US", {
 ---
 
 <BaseLayout title={`${work.data.title} | ${siteConfig.title}`} description={work.data.summary}>
-  <article class="shell work-article">
+  <article class:list={["shell", "work-article", isEssayDetail && "work-article-essay"]}>
     <a href="/works" class="back-link">Back to Original Works</a>
 
-    <header class="work-header reveal">
+    <header class:list={["work-header", "reveal", isEssayDetail && "work-header-essay"]}>
       <div class="work-topline">
         <span class="discipline-pill">{work.data.discipline}</span>
         <span class="micro-tag">{work.data.type}</span>
@@ -37,13 +38,14 @@ const dateLabel = work.data.date.toLocaleDateString("en-US", {
         {work.data.pages ? <span>{work.data.pages} pages</span> : null}
       </div>
       <p class="detail-summary">{work.data.summary}</p>
+      {isEssayDetail ? <p class="essay-download-note">Read the full essay below or download the original PDF.</p> : null}
       <div class="detail-actions">
-        {work.data.pdfAsset ? <a href={work.data.pdfAsset} class="button-primary" download>Download PDF</a> : null}
+        {work.data.pdfAsset ? <a href={work.data.pdfAsset} class="button-primary" download>Download Original PDF</a> : null}
         {work.data.externalUrl ? <a href={work.data.externalUrl} class="button-secondary">External Link</a> : null}
       </div>
     </header>
 
-    <section class="insight-grid reveal reveal-delay-1">
+    <section class:list={["insight-grid", "reveal", "reveal-delay-1", isEssayDetail && "essay-insight-grid"]}>
       <div class="insight-card">
         <span class="eyebrow">Plain English</span>
         <p>{work.data.plainEnglishSummary}</p>
@@ -70,7 +72,7 @@ const dateLabel = work.data.date.toLocaleDateString("en-US", {
 
     {
       work.data.highlights.length ? (
-        <section class="highlight-grid reveal">
+        <section class:list={["highlight-grid", "reveal", isEssayDetail && "essay-highlight-grid"]}>
           {work.data.highlights.map((highlight) => (
             <div class="highlight-card">
               <span class="eyebrow">{highlight.title}</span>
@@ -81,8 +83,64 @@ const dateLabel = work.data.date.toLocaleDateString("en-US", {
       ) : null
     }
 
-    <div class="article-prose reveal">
+    <div class:list={["article-prose", "reveal", isEssayDetail && "article-prose-essay"]}>
       <Content />
     </div>
+
+    {
+      isEssayDetail ? (
+        <script is:inline>
+          (() => {
+            const setupEssayFocus = () => {
+              const paragraphs = Array.from(document.querySelectorAll(".article-prose-essay > p"));
+              if (!paragraphs.length) return;
+
+              const focusY = () => window.innerHeight * 0.42;
+
+              const updateParagraphFocus = () => {
+                const focusPoint = focusY();
+                let closest = null;
+                let closestDistance = Number.POSITIVE_INFINITY;
+
+                paragraphs.forEach((paragraph) => {
+                  const rect = paragraph.getBoundingClientRect();
+                  const center = rect.top + rect.height / 2;
+                  const distance = Math.abs(center - focusPoint);
+                  const intensity = Math.max(0, 1 - distance / (window.innerHeight * 0.78));
+
+                  paragraph.style.setProperty("--essay-line-strength", intensity.toFixed(3));
+                  paragraph.classList.toggle("is-active", false);
+
+                  if (distance < closestDistance) {
+                    closest = paragraph;
+                    closestDistance = distance;
+                  }
+                });
+
+                if (closest) {
+                  closest.classList.add("is-active");
+                }
+              };
+
+              const observer = new IntersectionObserver(updateParagraphFocus, {
+                rootMargin: "-18% 0px -30% 0px",
+                threshold: [0, 0.15, 0.35, 0.65, 1]
+              });
+
+              paragraphs.forEach((paragraph) => observer.observe(paragraph));
+              window.addEventListener("scroll", updateParagraphFocus, { passive: true });
+              window.addEventListener("resize", updateParagraphFocus);
+              updateParagraphFocus();
+            };
+
+            if (document.readyState === "loading") {
+              document.addEventListener("DOMContentLoaded", setupEssayFocus, { once: true });
+            } else {
+              setupEssayFocus();
+            }
+          })();
+        </script>
+      ) : null
+    }
   </article>
 </BaseLayout>

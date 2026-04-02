@@ -1,5 +1,5 @@
 ---
-title: "Forecasting Realized Volatility with MHAR Features"
+title: "Applied Machine Learning for Implied Volatility Forecasting"
 slug: "mhar-thesis"
 date: 2026-03-15
 type: "MSc Thesis"

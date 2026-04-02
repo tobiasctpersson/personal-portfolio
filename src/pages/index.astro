@@ -8,79 +8,263 @@ const works = (await getCollection("works")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
-const featuredWorks = works.filter((work) => siteConfig.featuredWorkSlugs.includes(work.slug));
+const thesisWork = works.find((work) => work.slug === "mhar-thesis") ?? works[0];
+const secondaryFeaturedWork = works.find((work) => work.slug !== thesisWork?.slug);
+const featuredPreviewWorks = [thesisWork, secondaryFeaturedWork].filter(
+  (work): work is (typeof works)[number] => Boolean(work)
+);
 const recentWorks = works.slice(0, 3);
+const homePortrait = "/images/tobias-portrait.jpeg";
+const heroPrimaryImage = {
+  id: "profile",
+  src: homePortrait,
+  alt: `Portrait of ${profile.name}`
+};
+const heroSupportingImages = [
+  {
+    id: "courchevel",
+    src: "/images/hero-courchevel.jpg",
+    alt: "Courchevel travel photograph"
+  },
+  {
+    id: "hongkong",
+    src: "/images/hero-hongkong.jpg",
+    alt: "Hong Kong travel photograph"
+  },
+  {
+    id: "fishing",
+    src: "/images/hero-fishing.jpg",
+    alt: "Fishing trip photograph"
+  },
+  {
+    id: "cayaking",
+    src: "/images/hero-cayaking.jpg",
+    alt: "Cayaking photograph"
+  },
+  {
+    id: "cayaking2",
+    src: "/images/hero-cayaking2.jpg",
+    alt: "Harbour cayaking photograph"
+  },
+  {
+    id: "africa",
+    src: "/images/hero-africa.jpg",
+    alt: "Africa travel photograph"
+  }
+];
+const heroLowerImage = {
+  id: "lofoten",
+  src: "/images/hero-lofoten.jpg",
+  alt: "Lofoten landscape photograph"
+};
+const heroIntro =
+  "I am a research-minded individual based in Stockholm, with a focus on quantitative finance, machine learning, investment strategy, history, and philosophy. This site is where I collect and share my original work, travels, and thinking.";
+const interestAreas = [
+  {
+    icon: "∑",
+    title: "Quantitative Finance",
+    description: "Volatility, derivatives, risk"
+  },
+  {
+    icon: "⚙",
+    title: "Machine Learning",
+    description: "Forecasting, regression, ML methods"
+  },
+  {
+    icon: "◎",
+    title: "Investment Strategy",
+    description: "Portfolio theory, asset allocation"
+  },
+  {
+    icon: "⌖",
+    title: "History",
+    description: "Economic history, civilisations"
+  },
+  {
+    icon: "∞",
+    title: "Philosophy",
+    description: "Epistemology, ethics, metaphysics"
+  }
+];
+const contactLinks = [
+  {
+    icon: "email",
+    label: "Email",
+    href: `mailto:${profile.email}`
+  },
+  {
+    icon: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/tobias-ct-persson-759207218"
+  },
+  {
+    icon: "github",
+    label: "GitHub",
+    href: "https://github.com/tobiasctpersson"
+  }
+];
 ---
 
 <BaseLayout title={`${siteConfig.title} | Portfolio`} description={siteConfig.description}>
-  <section class="shell hero-section">
-    <div class="hero-copy reveal">
-      <span class="eyebrow">Personal portfolio</span>
-      <h1>Research, resume, and original work presented as a living archive.</h1>
-      <p class="hero-text">{profile.intro}</p>
-      <div class="hero-actions">
-        <a href="/works" class="button-primary">Explore Original Works</a>
-        <a href="/resume" class="button-secondary">Read Resume</a>
+  <section class="shell page-intro home-hero home-hero-entrance">
+    <div class="home-hero-grid">
+      <div class="home-hero-copy">
+        <span class="home-kicker">Welcome</span>
+        <h1>Hi, I'm Tobias Bergdahl Persson.</h1>
+        <p class="home-hero-text">{heroIntro}</p>
+        <div class="home-hero-actions">
+          <a href="/works" class="home-button home-button-primary">View Original Works</a>
+          <a href="/about" class="home-button home-button-secondary">About Me</a>
+        </div>
+      </div>
+
+      <div class="home-hero-photo">
+        <div class="home-hero-gallery">
+          <div class="home-hero-supporting-cluster">
+            {
+              heroSupportingImages.map((image) => (
+                <figure class:list={["home-hero-media-item", `home-hero-media-${image.id}`]}>
+                  <div class="home-hero-media-float">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      class="home-hero-media-image"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </figure>
+              ))
+            }
+          </div>
+
+          <div class="home-hero-gallery-right-rail">
+            <figure class="home-hero-media-item home-hero-media-profile is-primary home-hero-gallery-anchor">
+              <div class="home-hero-media-float">
+                <img
+                  src={heroPrimaryImage.src}
+                  alt={heroPrimaryImage.alt}
+                  class="home-hero-media-image"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </figure>
+
+            <figure class:list={["home-hero-media-item", `home-hero-media-${heroLowerImage.id}`, "home-hero-gallery-lower-anchor"]}>
+              <div class="home-hero-media-float">
+                <img
+                  src={heroLowerImage.src}
+                  alt={heroLowerImage.alt}
+                  class="home-hero-media-image"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </figure>
+          </div>
+        </div>
       </div>
     </div>
-
-    <div class="hero-panel reveal reveal-delay-1">
-      <p class="panel-kicker">Now featuring</p>
-      <h2>MSc Thesis</h2>
-      <p>
-        A narrative presentation of your realized volatility forecasting thesis, adapted for both
-        technical and non-technical readers.
-      </p>
-      <a href="/works/mhar-thesis" class="inline-link">Open thesis page</a>
-    </div>
   </section>
 
-  <section class="shell section-block">
-    <div class="section-head reveal">
-      <span class="eyebrow">Featured work</span>
-      <h2>Selected original projects</h2>
-    </div>
-    <div class="works-list reveal-stagger">
-      {featuredWorks.map((work) => <WorkCard work={work} />)}
-    </div>
-  </section>
-
-  <section class="shell split-section">
-    <div class="copy-card reveal">
-      <span class="eyebrow">What this site covers</span>
-      <h2>A clean structure for who you are, what you have done, and what you have built.</h2>
-      <ul class="bullet-list">
-        <li>About you as a person and researcher</li>
-        <li>A narrative resume with downloadable CV</li>
-        <li>Academic original works with room for future professional case studies</li>
-      </ul>
-    </div>
-
-    <div class="stack-card reveal reveal-delay-1">
-      <span class="eyebrow">Focus areas</span>
-      <div class="focus-list">
-        {profile.focusAreas.map((area) => <div class="focus-item">{area}</div>)}
+  <section class="shell home-section home-featured-works">
+    <div class="home-section-head reveal">
+      <div class="home-section-heading">
+        <span class="eyebrow">Featured Works</span>
+        <p class="home-section-subtitle">A selection of research papers and technical projects.</p>
       </div>
+      <a href="/works" class="home-section-link">View all <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="home-featured-grid reveal-stagger">
+      {featuredPreviewWorks.map((work) => <WorkCard work={work} variant="showcase" />)}
     </div>
   </section>
 
-  <section class="shell section-block">
-    <div class="section-head reveal">
-      <span class="eyebrow">Recent activity</span>
-      <h2>Newest work in the archive</h2>
+  <section class="shell home-section">
+    <div class="home-section-heading reveal">
+      <span class="eyebrow">Areas of Interest</span>
+      <p class="home-section-subtitle">The disciplines that shape my thinking and work.</p>
     </div>
-    <div class="activity-grid reveal-stagger">
+
+    <div class="home-interest-grid reveal-stagger">
+      {
+        interestAreas.map((area) => (
+          <article class="home-interest-card">
+            <span class="home-interest-icon" aria-hidden="true">{area.icon}</span>
+            <h3>{area.title}</h3>
+            <p>{area.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="shell home-section">
+    <div class="home-section-head reveal">
+      <div class="home-section-heading">
+        <span class="eyebrow">Recent Activity</span>
+      </div>
+      <a href="/works" class="home-section-link">View all <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="home-activity-list reveal-stagger">
       {
         recentWorks.map((work) => (
-          <a class="activity-card" href={`/works/${work.slug}`}>
-            <span class="activity-date">
-              {work.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-            </span>
-            <h3>{work.data.title}</h3>
-            <p>{work.data.summary}</p>
+          <a href={`/works/${work.slug}`} class="home-activity-row">
+            <div class="home-activity-copy">
+              <span class="home-activity-date">
+                {work.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+              </span>
+              <div class="home-activity-mainline">
+                <span class="home-activity-pill">{work.data.type}</span>
+                <span class="home-activity-title">{work.data.title}</span>
+              </div>
+              <p class="home-activity-excerpt">{work.data.summary}</p>
+            </div>
+            <span class="home-activity-arrow" aria-hidden="true">→</span>
           </a>
         ))
       }
+    </div>
+  </section>
+
+  <section class="shell home-section home-contact-section">
+    <div class="home-contact">
+      <div class="home-contact-copy reveal">
+        <span class="eyebrow">Get in Touch</span>
+        <p class="home-contact-text">
+          I'm open to conversations about research, collaboration, or ideas. Feel free to reach out.
+        </p>
+      </div>
+      <div class="home-contact-links reveal-stagger">
+        {
+          contactLinks.map((link) => (
+            <a href={link.href} class="home-contact-link" target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+              <span class="home-contact-icon-box" aria-hidden="true">
+                {
+                  link.icon === "email" ? (
+                    <svg viewBox="0 0 24 24" class="home-contact-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 7.5h16v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"></path>
+                      <path d="m5 8 7 5 7-5"></path>
+                    </svg>
+                  ) : link.icon === "linkedin" ? (
+                    <svg viewBox="0 0 24 24" class="home-contact-icon" fill="currentColor" aria-hidden="true">
+                      <path d="M6.8 8.6a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm-1.5 10.2V10h3v8.8h-3Zm4.9 0V10h2.9v1.3h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v4.4h-3v-3.9c0-.9 0-2.2-1.4-2.2s-1.6 1-1.6 2.1v4h-3Z"></path>
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" class="home-contact-icon" fill="currentColor" aria-hidden="true">
+                      <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.6-1.3-5.6-6A4.7 4.7 0 0 1 6.4 8c-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.7 11.7 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.9 5.7-5.6 6 .4.3.9 1 .9 2.1v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"></path>
+                    </svg>
+                  )
+                }
+              </span>
+              <span class="home-contact-label">{link.label}</span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>
