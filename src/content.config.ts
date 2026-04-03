@@ -13,7 +13,7 @@ const works = defineCollection({
     pages: z.number().optional(),
     coverStyle: z.enum(["equation", "gradient", "image"]).default("gradient"),
     coverImage: z.string().optional(),
-    coverImageDisplay: z.enum(["full", "framed"]).default("full"),
+    coverImageDisplay: z.enum(["full", "framed", "landscape-framed"]).default("full"),
     coverEquation: z.string().optional(),
     pdfAsset: z.string().optional(),
     externalUrl: z.string().url().optional(),

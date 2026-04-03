@@ -1,6 +1,6 @@
 ---
 title: "Fall of Rome"
-date: 2025-07-02
+date: 2023-02-01
 type: "Historical Essay"
 discipline: "Applied History"
 tags:

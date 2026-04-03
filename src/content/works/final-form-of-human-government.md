@@ -1,6 +1,6 @@
 ---
 title: "The Final Form of Human Government"
-date: 2025-05-04
+date: 2023-05-01
 type: "Conceptual Essay"
 discipline: "Applied History"
 tags:

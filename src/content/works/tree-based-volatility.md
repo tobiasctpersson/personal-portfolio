@@ -1,7 +1,7 @@
 ---
 title: "Norwegian Shelf Explorer"
 slug: "tree-based-volatility"
-date: 2025-10-01
+date: 2026-04-01
 type: "Individual Project"
 discipline: "Programming"
 tags:

@@ -8,6 +8,8 @@
   --muted: #aab2bf;
   --muted-strong: #ced4dd;
   --gold: #f2bf5e;
+  --orange: #e07b3a;
+  --purple: #9a86ff;
   --blue: #7fd4ff;
   --pink: #df79b8;
   --history-green: #9ed9af;
@@ -514,6 +516,14 @@ p {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
 }
 
+.paper-thumb-frame-landscape {
+  width: min(84%, 198px);
+  aspect-ratio: 16 / 9;
+  padding: 0.24rem;
+  border-radius: 0.42rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+}
+
 .work-cover-image-framed {
   width: 100%;
   height: 100%;
@@ -883,6 +893,18 @@ p {
   gap: 0;
 }
 
+.cv-section-activities > .resume-entry-stack {
+  display: none;
+}
+
+.cv-section-achievements > .resume-entry-stack {
+  display: none;
+}
+
+.cv-section-skills > .resume-entry-stack {
+  display: none;
+}
+
 .cv-section-experience > .resume-entry-stack {
   display: none;
 }
@@ -912,7 +934,7 @@ p {
   border-color: rgba(255, 255, 255, 0.08);
   border-left-color: rgba(242, 191, 94, 0.48);
   background: linear-gradient(90deg, rgba(242, 191, 94, 0.055), transparent 26%);
-  box-shadow: inset 0 0 0 1px rgba(242, 191, 94, 0.08);
+  box-shadow: inset 1px 0 0 rgba(242, 191, 94, 0.08);
 }
 
 .cv-entry .resume-entry-top {
@@ -994,6 +1016,10 @@ p {
   width: clamp(8.2rem, 9.3vw, 9.2rem);
 }
 
+.cv-experience-logo-mark.cv-experience-logo-wellvector {
+  width: clamp(10.9rem, 12.2vw, 12.2rem);
+}
+
 .cv-experience-logo-mark.cv-experience-logo-seb {
   width: clamp(8.8rem, 10.2vw, 10rem);
 }
@@ -1038,6 +1064,12 @@ p {
 
 .cv-experience-logo-square .cv-experience-logo-image {
   max-height: 2.28rem;
+}
+
+.cv-experience-logo-wellvector .cv-experience-logo-image {
+  max-height: 3.08rem;
+  transform: scale(1.62);
+  transform-origin: center center;
 }
 
 .cv-experience-logo-seb .cv-experience-logo-image {
@@ -1112,6 +1144,355 @@ p {
   filter: brightness(0) saturate(100%) invert(76%) sepia(46%) saturate(714%) hue-rotate(351deg) brightness(101%) contrast(93%) drop-shadow(0 0 0.8rem rgba(242, 191, 94, 0.22));
 }
 
+.cv-activities-list {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0;
+  margin-top: 0.15rem;
+}
+
+.cv-activity-entry {
+  border-left-width: 1px;
+  border-left-color: rgba(242, 191, 94, 0.14);
+}
+
+.cv-activities-list > .cv-activity-entry:first-child {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cv-activity-role {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35rem;
+  padding: 0 0.42rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cv-activity-notes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-activity-notes li {
+  position: relative;
+  margin: 0;
+  padding: 0.68rem 0.85rem 0.72rem 1rem;
+  border-left: 1px solid rgba(242, 191, 94, 0.22);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.cv-activity-notes li::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0.98rem;
+  width: 0.42rem;
+  height: 1px;
+  background: rgba(242, 191, 94, 0.78);
+}
+
+.cv-activity-entry:hover .cv-activity-notes li,
+.cv-activity-entry:focus-within .cv-activity-notes li {
+  border-left-color: rgba(242, 191, 94, 0.32);
+  background: linear-gradient(90deg, rgba(242, 191, 94, 0.05), rgba(255, 255, 255, 0.014));
+}
+
+.cv-activity-entry:hover,
+.cv-activity-entry:focus-within {
+  border-left-color: rgba(242, 191, 94, 0.34);
+  background: linear-gradient(90deg, rgba(242, 191, 94, 0.035), transparent 28%);
+  box-shadow: inset 1px 0 0 rgba(242, 191, 94, 0.05);
+}
+
+.cv-achievements-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.15rem;
+}
+
+.cv-achievement-card {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  min-height: 13.2rem;
+  padding: 1.2rem 1.25rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(242, 191, 94, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.014));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+.cv-achievement-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(242, 191, 94, 0.44), rgba(242, 191, 94, 0));
+  pointer-events: none;
+}
+
+.cv-achievement-card::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-top: 1px solid rgba(242, 191, 94, 0.16);
+  border-right: 1px solid rgba(242, 191, 94, 0.16);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.cv-achievement-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cv-achievement-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.45rem;
+  padding: 0 0.48rem;
+  border: 1px solid rgba(242, 191, 94, 0.2);
+  background: rgba(242, 191, 94, 0.08);
+  color: var(--gold);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.cv-achievement-date {
+  color: var(--gold);
+}
+
+.cv-achievement-card .cv-entry-main {
+  gap: 0.3rem;
+}
+
+.cv-achievement-card .entry-org {
+  margin-top: 0;
+  min-height: 0;
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+}
+
+.cv-achievement-card > p {
+  margin: 0;
+  max-width: 54ch;
+  min-height: 0;
+  color: var(--muted-strong);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.cv-achievement-card:hover,
+.cv-achievement-card:focus-within {
+  border-left-color: rgba(242, 191, 94, 0.42);
+  background: linear-gradient(180deg, rgba(242, 191, 94, 0.05), rgba(255, 255, 255, 0.018));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(242, 191, 94, 0.08);
+}
+
+.cv-skills-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.9fr);
+  gap: 1rem;
+  margin-top: 0.15rem;
+}
+
+.cv-skill-card {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(127, 212, 255, 0.24);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.014)),
+    radial-gradient(circle at top right, rgba(127, 212, 255, 0.09), transparent 42%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+.cv-skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.12;
+  mask-image: linear-gradient(180deg, black, transparent 85%);
+}
+
+.cv-skill-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(127, 212, 255, 0.42), rgba(127, 212, 255, 0));
+  pointer-events: none;
+}
+
+.cv-skill-card-primary {
+  grid-row: span 2;
+  border-left-color: rgba(242, 191, 94, 0.26);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.014)),
+    radial-gradient(circle at top right, rgba(242, 191, 94, 0.09), transparent 46%);
+}
+
+.cv-skill-card-primary::after {
+  background: linear-gradient(90deg, rgba(242, 191, 94, 0.42), rgba(242, 191, 94, 0));
+}
+
+.cv-skill-topline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cv-skill-index {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.45rem;
+  padding: 0 0.48rem;
+  border: 1px solid rgba(127, 212, 255, 0.2);
+  background: rgba(127, 212, 255, 0.08);
+  color: var(--blue);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.cv-skill-card-primary .cv-skill-index {
+  border-color: rgba(242, 191, 94, 0.2);
+  background: rgba(242, 191, 94, 0.08);
+  color: var(--gold);
+}
+
+.cv-skill-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cv-skill-card .cv-entry-main {
+  position: relative;
+  z-index: 1;
+  gap: 0.38rem;
+}
+
+.cv-skill-card h3 {
+  font-size: 1.03rem;
+}
+
+.cv-skill-description {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cv-skill-chip-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cv-skill-chip-grid-ranked {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cv-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.4rem;
+  padding: 0.58rem 0.74rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-primary);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cv-skill-chip:hover,
+.cv-skill-chip:focus-visible {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  transform: translateY(-1px);
+}
+
+.cv-skill-chip-ranked {
+  justify-content: flex-start;
+}
+
+.cv-skill-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  min-height: 1.6rem;
+  border: 1px solid rgba(242, 191, 94, 0.18);
+  background: rgba(242, 191, 94, 0.08);
+  color: var(--gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.cv-skill-card:hover,
+.cv-skill-card:focus-within {
+  border-left-color: rgba(127, 212, 255, 0.38);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.018)),
+    radial-gradient(circle at top right, rgba(127, 212, 255, 0.12), transparent 42%);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(127, 212, 255, 0.08);
+}
+
+.cv-skill-card-primary:hover,
+.cv-skill-card-primary:focus-within {
+  border-left-color: rgba(242, 191, 94, 0.42);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.018)),
+    radial-gradient(circle at top right, rgba(242, 191, 94, 0.12), transparent 46%);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(242, 191, 94, 0.08);
+}
 .cv-entry .resume-entry-meta {
   display: grid;
   justify-items: end;
@@ -1166,6 +1547,8 @@ p {
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.2;
+  white-space: pre-line;
+  text-align: right;
 }
 
 .cv-entry > p {
@@ -3097,6 +3480,22 @@ p {
     column-gap: 1.35rem;
   }
 
+  .cv-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-skill-card-primary {
+    grid-row: auto;
+  }
+
+  .cv-skill-chip-grid-ranked {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cv-education-row .cv-experience-logo-mark.cv-experience-logo-sse {
     width: clamp(10rem, 34vw, 11.2rem);
   }
@@ -3117,6 +3516,10 @@ p {
     width: clamp(6.5rem, 23vw, 7.6rem);
   }
 
+  .cv-experience-logo-mark.cv-experience-logo-wellvector {
+    width: clamp(9.1rem, 30vw, 10.3rem);
+  }
+
   .cv-experience-logo-mark.cv-experience-logo-seb {
     width: clamp(7.4rem, 26vw, 8.8rem);
   }
@@ -3131,6 +3534,22 @@ p {
 
   .cv-entry .resume-entry-meta {
     justify-items: start;
+  }
+
+  .cv-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-achievement-card {
+    min-height: 0;
+    padding: 1rem 1rem 1.05rem;
+  }
+
+  .cv-achievement-card::after {
+    top: 0.92rem;
+    right: 0.92rem;
+    width: 1.9rem;
+    height: 1.9rem;
   }
 }
 
@@ -3190,6 +3609,10 @@ p {
     row-gap: 0.45rem;
   }
 
+  .cv-activity-entry {
+    padding-left: 0.78rem;
+  }
+
   .cv-experience-logo-column {
     justify-content: flex-start;
     padding-top: 0;
@@ -3199,6 +3622,7 @@ p {
   .cv-experience-logo-mark,
   .cv-experience-logo-mark.cv-experience-logo-wide,
   .cv-experience-logo-mark.cv-experience-logo-square,
+  .cv-experience-logo-mark.cv-experience-logo-wellvector,
   .cv-experience-logo-mark.cv-experience-logo-seb,
   .cv-experience-logo-mark.cv-experience-logo-arkwright,
   .cv-experience-logo-mark.cv-experience-logo-nordea,

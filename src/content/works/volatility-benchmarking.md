@@ -1,7 +1,7 @@
 ---
 title: "Robustness of Return Predictability"
 slug: "robustness-of-return-predictability"
-date: 2024-03-15
+date: 2024-03-01
 type: "Research Paper"
 discipline: "Quantitative Finance"
 tags:

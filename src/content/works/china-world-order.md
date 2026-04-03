@@ -1,6 +1,6 @@
 ---
 title: "China's Conceptualization of a New World Order"
-date: 2025-08-18
+date: 2023-06-01
 type: "Research Essay"
 discipline: "Applied History"
 tags:

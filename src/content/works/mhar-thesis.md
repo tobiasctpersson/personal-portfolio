@@ -1,7 +1,7 @@
 ---
 title: "Applied Machine Learning for Implied Volatility Forecasting"
 slug: "mhar-thesis"
-date: 2026-03-15
+date: 2026-05-01
 type: "MSc Thesis"
 discipline: "Quantitative Finance"
 tags:
@@ -10,8 +10,9 @@ tags:
 summary: "An MSc thesis focused on realized volatility forecasting, structured around MHAR-style feature engineering, benchmark comparisons, and clear empirical evaluation."
 featured: true
 pages: 68
-coverStyle: "equation"
-coverEquation: "RV[t+1] = f(RV[d], RV[w], RV[m], jumps, realized measures)"
+coverStyle: "image"
+coverImage: "/papers/applied-machine-learning-cover.svg"
+coverImageDisplay: "framed"
 pdfAsset: "/resume.pdf"
 plainEnglishSummary: "This thesis studies how well different model families can forecast future market volatility using carefully constructed historical volatility features. The goal is not just predictive accuracy, but understanding which modelling choices hold up best in practice."
 originalContribution: "The project combines a disciplined feature-construction workflow with side-by-side benchmarking across classical HAR-style baselines and more flexible machine learning models, presented in a form that is readable for both technical and non-technical audiences."

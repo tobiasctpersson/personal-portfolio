@@ -1,6 +1,6 @@
 ---
 title: "A Peaceful Transition of Hegemony"
-date: 2025-06-11
+date: 2023-04-01
 type: "Research Essay"
 discipline: "Applied History"
 tags:

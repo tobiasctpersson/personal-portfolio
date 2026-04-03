@@ -8,7 +8,7 @@ const works = (await getCollection("works")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
-const filters = ["All", "Quantitative Finance", "Programming", "Applied History"];
+const filters = ["All", "Quantitative Finance", "Programming", "Applied History", "Other Works"];
 ---
 
 <BaseLayout title={`Original Works | ${siteConfig.title}`} description="Academic original works by Tobias Bergdahl Persson">

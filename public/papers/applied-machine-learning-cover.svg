@@ -1,0 +1,57 @@
+<svg width="1066" height="1488" viewBox="0 0 1066 1488" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1066" height="1488" fill="#F7F5F1"/>
+
+  <text x="533" y="176" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="36" fill="#111111">Applied Machine Learning</text>
+  <text x="533" y="230" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="36" fill="#111111">for Implied Volatility Forecasting</text>
+
+  <text x="503" y="337" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="24" fill="#111111">Tobias Persson</text>
+  <text x="603" y="322" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="14" fill="#111111">†</text>
+  <text x="644" y="337" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="24" fill="#111111">&amp; Anton Johanson</text>
+  <text x="754" y="322" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="14" fill="#111111">‡</text>
+
+  <text x="533" y="413" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18" fill="#111111">Master’s Thesis in Finance</text>
+  <text x="533" y="454" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18" fill="#111111">Stockholm School of Economics</text>
+  <text x="533" y="495" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="18" fill="#111111">May 2026</text>
+
+  <line x1="124" y1="575.5" x2="943" y2="575.5" stroke="#202020" stroke-opacity="0.75"/>
+
+  <text x="124" y="621" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" fill="#111111">Abstract</text>
+
+  <text x="124" y="661" font-family="Times New Roman, Times, serif" font-size="18" fill="#111111">
+    <tspan x="124" dy="0">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut,</tspan>
+    <tspan x="124" dy="31">placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero,</tspan>
+    <tspan x="124" dy="31">nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque.</tspan>
+    <tspan x="124" dy="31">Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis</tspan>
+    <tspan x="124" dy="31">egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna</tspan>
+    <tspan x="124" dy="31">fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est,</tspan>
+    <tspan x="124" dy="31">iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum.</tspan>
+    <tspan x="124" dy="31">Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla.</tspan>
+    <tspan x="124" dy="31">Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu,</tspan>
+    <tspan x="124" dy="31">accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.</tspan>
+  </text>
+
+  <text x="124" y="989" font-family="Times New Roman, Times, serif" font-size="18" fill="#111111">
+    <tspan font-style="italic">Keywords:</tspan>
+    <tspan dx="6">Volatility Forecasting, Realized Volatility, HAR Model, Realized Quarticity,</tspan>
+    <tspan x="124" dy="31">Variance Risk Premium, High-Frequency Data</tspan>
+  </text>
+
+  <line x1="124" y1="1063.5" x2="943" y2="1063.5" stroke="#202020" stroke-opacity="0.75"/>
+
+  <text x="124" y="1105" font-family="Times New Roman, Times, serif" font-size="17" fill="#111111">
+    <tspan font-weight="700">Supervisor:</tspan>
+    <tspan dx="6">Tobias Sichert, Department of Finance, Stockholm School of Economics</tspan>
+  </text>
+  <text x="124" y="1135" font-family="Times New Roman, Times, serif" font-size="17" fill="#111111">
+    <tspan font-weight="700">Examiner:</tspan>
+    <tspan dx="6">Gualtiero Azzalini, Department of Finance, Stockholm School of Economics</tspan>
+  </text>
+  <text x="124" y="1165" font-family="Times New Roman, Times, serif" font-size="17" fill="#111111">
+    <tspan font-weight="700">JEL Classification:</tspan>
+    <tspan dx="6">C10, C50</tspan>
+  </text>
+
+  <line x1="124" y1="1281.5" x2="452" y2="1281.5" stroke="#202020" stroke-opacity="0.75"/>
+  <text x="124" y="1316" font-family="Times New Roman, Times, serif" font-size="14" fill="#111111">†tobias.ct.persson@outlook.com</text>
+  <text x="124" y="1344" font-family="Times New Roman, Times, serif" font-size="14" fill="#111111">‡anton13johanson@gmail.com</text>
+</svg>

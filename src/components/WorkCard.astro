@@ -9,6 +9,8 @@ const { work, variant = "compact" } = Astro.props as {
 const { data } = work;
 const href = `/works/${work.slug}`;
 const coverClass = `cover-${data.coverStyle}`;
+const isFramedCover = data.coverImageDisplay === "framed" || data.coverImageDisplay === "landscape-framed";
+const frameClass = data.coverImageDisplay === "landscape-framed" ? "paper-thumb-frame paper-thumb-frame-landscape" : "paper-thumb-frame";
 const dateLabel = data.date.toLocaleDateString("en-US", {
   month: "short",
   year: "numeric"
@@ -17,7 +19,8 @@ const dateLabel = data.date.toLocaleDateString("en-US", {
 const disciplineColors: Record<string, string> = {
   "Quantitative Finance": "var(--blue)",
   Programming: "var(--pink)",
-  "Applied History": "var(--history-green)"
+  "Applied History": "var(--history-green)",
+  "Other Works": "var(--purple)"
 };
 
 const disciplineColor = disciplineColors[data.discipline] ?? "var(--blue)";
@@ -31,11 +34,11 @@ const disciplineColor = disciplineColors[data.discipline] ?? "var(--blue)";
   data-date={data.date.toISOString()}
   data-slug={work.slug}
 >
-  <div class:list={["work-cover", coverClass, data.coverImageDisplay === "framed" && "work-cover-framed"]}>
+  <div class:list={["work-cover", coverClass, isFramedCover && "work-cover-framed"]}>
     {
       data.coverStyle === "image" && data.coverImage ? (
-        data.coverImageDisplay === "framed" ? (
-          <div class="paper-thumb-frame">
+        isFramedCover ? (
+          <div class={frameClass}>
             <img src={data.coverImage} alt="" class="work-cover-image work-cover-image-framed" loading="lazy" />
           </div>
         ) : (

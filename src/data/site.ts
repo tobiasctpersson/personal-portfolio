@@ -12,7 +12,7 @@ export type SocialLink = {
 export type ResumeLogo = {
   src: string;
   alt: string;
-  variant?: "wide" | "square" | "compact" | "seb" | "arkwright" | "nordea" | "sse" | "kth" | "ntu";
+  variant?: "wide" | "square" | "compact" | "seb" | "arkwright" | "nordea" | "sse" | "kth" | "ntu" | "wellvector";
 };
 
 export type ResumeEntry = {
@@ -32,7 +32,7 @@ export type ResumeSection = {
 };
 
 export const siteConfig = {
-  title: "Tobias Bergdahl Persson",
+  title: "Tobias Carl Thomas Bergdahl Persson",
   shortTitle: "TBP",
   description:
     "Personal portfolio for Tobias Bergdahl Persson, featuring original academic work, experience, and a narrative resume.",
@@ -163,6 +163,25 @@ export const resumeSections: ResumeSection[] = [
     section: "Experience",
     entries: [
       {
+        title: "Wellvector",
+        organization: "AI Engineering Intern · AI Start-up for Automation Workflows in Oil & Gas",
+        location: "Stockholm, Sweden",
+        start: "Jun 2026",
+        end: "Aug 2026",
+        description:
+          "Wellvector is a Nordic AI startup developing LLM-driven solutions to transform unstructured oil and gas well data into structured, actionable insights for engineering and decision-making.",
+        highlights: [
+          "Will develop and deploy LLM-powered pipelines to extract, structure, and query unstructured well data.",
+          "Will build scalable ML solutions for decision support, leveraging RAG and data pipelines.",
+          "Will collaborate cross-functionally with engineers and domain experts to translate complex petroleum workflows into AI-driven solutions, ensuring high accuracy, usability, and business impact."
+        ],
+        logo: {
+          src: "/logos/wellvector.png",
+          alt: "Wellvector logo",
+          variant: "wellvector"
+        }
+      },
+      {
         title: "Norvestor",
         organization: "Investment Intern · Nordic Mid-market Private Equity",
         location: "Stockholm, Sweden",
@@ -260,21 +279,97 @@ export const resumeSections: ResumeSection[] = [
     ]
   },
   {
+    section: "Extracurricular Activities",
+    entries: [
+      {
+        title: "Stanford University",
+        organization: "Machine Learning Specialization",
+        location: "Remote program",
+        start: "Jun 2024",
+        end: "Present",
+        description:
+          "Building and training predictive and classification models with NumPy and Scikit-Learn.",
+        highlights: []
+      },
+      {
+        title: "Ax:son Johnson Foundation’s Course in Applied History",
+        organization: "Published Author",
+        location: "Cambridge, United Kingdom\nWashington D.C, United States",
+        start: "Jan 2023",
+        end: "Jun 2023",
+        description:
+          "Honored to be amongst 10 selected students to participate in seminars at Cambridge University and the Henry Kissinger Center at Johns Hopkins University SAIS, Washington, D.C. Published author of an anthology in Applied History.",
+        highlights: []
+      },
+      {
+        title: "Stockholm Student Investment Fund",
+        organization: "Equity Research Analyst",
+        location: "Stockholm, Sweden",
+        start: "Aug 2021",
+        end: "Jun 2021",
+        description:
+          "Part of the Real Estate sector team, analyzing and synthesizing pitch material for SBB and Sagax, two prominent real estate operators in Sweden.",
+        highlights: []
+      }
+    ]
+  },
+  {
     section: "Achievements",
     entries: [
       {
-        title: "Research Communication",
-        organization: "Portfolio initiative",
-        location: "Online",
-        start: "2026",
-        end: "Present",
+        title: "Skandia Theses Award 2023",
+        organization: "Skandia Best Bachelor Thesis",
+        location: "",
+        start: "2023",
+        end: "",
         description:
-          "Started building a personal archive for original work, experience, and resume material with an emphasis on clean presentation and future extensibility.",
-        highlights: [
-          "Designed the portfolio around structured content rather than hardcoded pages.",
-          "Created reusable templates for thesis and project presentation.",
-          "Set the foundation for adding future pages without redesigning the site architecture."
-        ]
+          "Recipient of the Skandia Theses Award 2023, awarded approximately 10,000 SEK.",
+        highlights: []
+      },
+      {
+        title: "Rotary Rocket of 2020",
+        organization: "Rotary Foundation",
+        location: "",
+        start: "2020",
+        end: "",
+        description:
+          "Awarded the Rotary Rocket of 2020 by the Rotary Foundation for outstanding academic performance.",
+        highlights: []
+      }
+    ]
+  },
+  {
+    section: "Technical Skills",
+    entries: [
+      {
+        title: "Programming Skills",
+        organization: "Advanced to intermediate proficiency",
+        location: "",
+        start: "",
+        end: "",
+        description:
+          "Ranked from strongest to supporting languages across quantitative work, product prototyping, and implementation.",
+        highlights: ["Python", "R", "C", "HTML", "CSS", "VBA", "Prolog"]
+      },
+      {
+        title: "Future-Proof Capabilities",
+        organization: "AI-native development workflows",
+        location: "",
+        start: "",
+        end: "",
+        description:
+          "Tooling used to accelerate research, coding, synthesis, and iterative execution.",
+        highlights: ["Codex", "Claude Code"]
+      },
+      {
+        title: "Financial Data Platform Expertise",
+        organization: "Research and market-intelligence platforms",
+        location: "",
+        start: "",
+        end: "",
+        description:
+          "Core systems used for screening, company analysis, market research, and valuation support.",
+        highlights: ["Bloomberg", "Factset", "Valu8", "Retriever"]
       }
     ]
   }
