@@ -1,19 +1,19 @@
 ---
-title: "Applied Machine Learning for Implied Volatility Forecasting"
+title: "Applied Machine Learning for Volatility Forecasting"
 slug: "mhar-thesis"
 date: 2026-05-01
-type: "MSc Thesis"
+type: "Research paper"
 discipline: "Quantitative Finance"
 tags:
   - "Volatility"
   - "Forecasting"
-summary: "An MSc thesis focused on realized volatility forecasting, structured around MHAR-style feature engineering, benchmark comparisons, and clear empirical evaluation."
+summary: "An MSc thesis benchmarking twenty model specifications, from HAR-type baselines to regularized linear models, tree-based ensembles, and neural networks, on one-day-ahead realized volatility for the EURO STOXX 50 using intraday data from 1999 to 2020. Macro-financial predictors help tree-based models under both MSE and QLIKE, with HARQ and Random Forest the most robust specifications."
 featured: true
-pages: 68
+pages: 75
 coverStyle: "image"
-coverImage: "/papers/applied-machine-learning-cover.svg"
+coverImage: "/papers/applied-machine-learning-cover.png"
 coverImageDisplay: "framed"
-pdfAsset: "/resume.pdf"
+pdfAsset: "/papers/applied-machine-learning-volatility-forecasting.pdf"
 plainEnglishSummary: "This thesis studies how well different model families can forecast future market volatility using carefully constructed historical volatility features. The goal is not just predictive accuracy, but understanding which modelling choices hold up best in practice."
 originalContribution: "The project combines a disciplined feature-construction workflow with side-by-side benchmarking across classical HAR-style baselines and more flexible machine learning models, presented in a form that is readable for both technical and non-technical audiences."
 useCases:

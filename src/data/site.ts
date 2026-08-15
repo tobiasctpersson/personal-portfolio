@@ -41,8 +41,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "Curriculum Vitae", href: "/resume" },
     { label: "Original Works", href: "/works" },
-    { label: "Travel Record", href: "/countries-visited" },
-    { label: "About", href: "/about" }
+    { label: "Travel Record", href: "/countries-visited" }
   ] satisfies NavItem[],
   footerLink: {
     label: "LinkedIn",
@@ -62,21 +61,10 @@ export const profile = {
   ],
   location: "Stockholm, Sweden",
   email: "tobias.ct.persson@outlook.com",
-  portrait: "/profile-mark.svg",
   focusAreas: [
     "Quantitative research and financial modelling",
     "Applied machine learning and forecasting",
     "Clear communication of complex technical work"
-  ],
-  about: [
-    "My background sits at the intersection of quantitative analysis, software, and research communication. I enjoy the full arc of a project: framing the question, designing the method, testing the idea, and presenting the result in a way that makes sense to other people.",
-    "The work collected here starts with academic projects, especially my MSc thesis and related modelling experiments. Over time, the site is designed to expand into a broader archive of professional case studies, writing, and technical explorations."
-  ],
-  interests: [
-    "Systematic research",
-    "Forecasting problems",
-    "Model comparison",
-    "Editorial-style technical storytelling"
   ],
   links: [
     {
